@@ -2,6 +2,8 @@
 name = "mis-entrenos"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+# No borrar las variables puestas a mano en el panel al publicar
+keep_vars = true
 
 # Cada hora, trae lo nuevo del Garmin (la hora va en UTC).
 [triggers]

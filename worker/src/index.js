@@ -156,12 +156,17 @@ async function tokenGarmin(env, forzar) {
   const r = await fetch(GARMIN_BASE + GARMIN_TOKEN, { method: 'POST', headers: { Authorization: 'ApiKey ' + env.GARMIN_KEY } });
   if (r.status === 401 || r.status === 403) throw fallo('Garmin no acepta la clave: puede haber caducado. Hay que crear una nueva.', 502);
   if (!r.ok) throw fallo('Garmin respondió ' + r.status + ' al pedir permiso', 502);
-  const j = await r.json();
-  const tok = j.access_token || j.accessToken;
+  // Garmin puede devolver el permiso tal cual (texto) o dentro de un JSON.
+  const crudo = (await r.text()).trim();
+  let j = {};
+  if (crudo.startsWith('{')) j = JSON.parse(crudo);
+  else j = { access_token: crudo.replace(/^"|"$/g, '') };
+  const tok = j.access_token || j.accessToken || j.token;
   if (!tok) throw fallo('Garmin no devolvió un permiso', 502);
   // Garmin dice que vale 24 h; lo guardamos 20 h para ir sobrados.
   let seg = 72000;
-  const exp = j.expires_at || j.expiresAt;
+  let exp = j.expires_at || j.expiresAt;
+  if (!exp) { try { let b = tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; exp = JSON.parse(atob(b)).exp; } catch (e) { /* sin fecha: 20 h */ } }
   if (exp) { const ms = (exp > 1e12 ? exp : exp * 1000) - Date.now(); seg = Math.max(60, Math.min(72000, Math.floor(ms / 1000) - 300)); }
   await env.DATOS.put('garmin_token', tok, { expirationTtl: Math.max(60, seg) });
   return tok;
