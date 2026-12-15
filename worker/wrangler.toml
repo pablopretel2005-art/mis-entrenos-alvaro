@@ -14,4 +14,4 @@ ALLOWED_ORIGINS = "https://pablopretel2005-art.github.io"
 # Donde se guardan los datos. El id lo da Cloudflare al crear el espacio KV "mis-entrenos-datos".
 [[kv_namespaces]]
 binding = "DATOS"
-id = "PEGAR_AQUI_EL_ID_DEL_KV"
+id = "2b5a63f3b43a4979b2041847349615ac"
