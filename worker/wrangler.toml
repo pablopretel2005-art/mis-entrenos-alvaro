@@ -1,0 +1,17 @@
+# Mis entrenos · servidor en Cloudflare
+name = "mis-entrenos"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cada hora, trae lo nuevo del Garmin (la hora va en UTC).
+[triggers]
+crons = ["7 * * * *"]
+
+[vars]
+TIMEZONE = "Europe/Madrid"
+ALLOWED_ORIGINS = "https://pablopretel2005-art.github.io"
+
+# Donde se guardan los datos. El id lo da Cloudflare al crear el espacio KV "mis-entrenos-datos".
+[[kv_namespaces]]
+binding = "DATOS"
+id = "PEGAR_AQUI_EL_ID_DEL_KV"
