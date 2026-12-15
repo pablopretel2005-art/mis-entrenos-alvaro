@@ -193,6 +193,11 @@ body{background:#000}
 /* App instalada en el iPhone: respeta la barra de estado y el borde de abajo */
 .app{padding-top:env(safe-area-inset-top)}
 [hidden]{display:none!important}
+/* Barra flotante: cada pestaña con un toque sutil de su color */
+.tabs button[data-t=hoy]{--c:#8E8E93}.tabs button[data-t=plan]{--c:#BF5AF2}.tabs button[data-t=run]{--c:#FF453A}.tabs button[data-t=swim]{--c:#0A84FF}.tabs button[data-t=gym]{--c:#30D158}
+.tabs button[data-t] svg{color:color-mix(in srgb,var(--c) 40%,rgba(235,235,245,.55))}
+.tabs button[data-t].on{background:color-mix(in srgb,var(--c) 20%,transparent);color:#fff;--cut:color-mix(in srgb,var(--c) 20%,#1e1e20)}
+.tabs button[data-t].on svg{color:var(--c)}
 </style>
 </head>
 <body>
